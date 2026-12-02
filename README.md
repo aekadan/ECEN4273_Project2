@@ -58,11 +58,12 @@ ECEN4273_Project2/
 │   ├── test_dataset.py     # Dataset loader
 │   └── test_train.py       # Training loop and checkpoints
 ├── checkpoints/            # Not committed; trained models and their history JSON
-├── docs/                   # pdoc API documentation (open docs/index.html)
+├── docs/                   # Not committed; pdoc API docs built locally (see Documentation)
 ├── main.py                 # Entry point for the project (no commands yet)
 ├── prepare_dataset.py      # Builds Image-Data/ from COCO 2017
 ├── pytest.ini              # Test discovery settings
 ├── requirements.txt
+├── DATASET.md              # How to download COCO and build Image-Data/
 ├── TEST_PLAN.md            # Unit, integration, and system test plan
 └── README.md
 ```
@@ -131,7 +132,7 @@ The model is trained on object crops from the [COCO 2017](https://cocodataset.or
 | Selection     | Non-crowd boxes, at most one crop per COCO photo, fixed seed (42) |
 | License       | COCO annotations are CC BY 4.0; each photo keeps its Flickr Creative Commons license, listed in `source_licenses.csv` |
 
-To rebuild it, put `train2017.zip` and `instances_train2017.json` from the COCO website in `Image-Data/original/` and run:
+**[DATASET.md](DATASET.md) has step-by-step download and build instructions**, with commands for Windows and macOS/Linux and fixes for common errors. In short: put `train2017.zip` and `instances_train2017.json` from the COCO website in `Image-Data/original/` and run:
 
 ```bash
 python prepare_dataset.py
@@ -396,7 +397,7 @@ Results are on the repository's **Actions** tab. Pages needs a one-time setup by
 
 ## Documentation
 
-API documentation is generated from the docstrings with [pdoc](https://pdoc.dev/). CI publishes it to GitHub Pages at <https://aekadan.github.io/ECEN4273_Project2/> after every push to `main`, and a copy is kept in `docs/`: open `docs/index.html` in a browser. To regenerate it after changing the code:
+API documentation is generated from the docstrings with [pdoc](https://pdoc.dev/). CI publishes it to GitHub Pages at <https://aekadan.github.io/ECEN4273_Project2/> after every push to `main`. To build it locally (into `docs/`, which is not committed), run the commands below and open `docs/index.html`:
 
 ```bash
 pip install pdoc
