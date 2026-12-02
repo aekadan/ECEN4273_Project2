@@ -9,6 +9,15 @@
 #
 #   Authors: Group 2
 #############################################################
+"""
+Builds the ResNet-18 tile classifier, runs
+multi-label predictions on a batch of tiles, and saves /
+loads model checkpoints (weights + class list +
+thresholds) so ModelSolver can use a trained model
+without importing any training code.
+
+Authors: Group 2
+"""
 
 #############################################################
 #   Libraries

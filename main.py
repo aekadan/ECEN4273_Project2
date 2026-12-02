@@ -16,6 +16,22 @@
 #
 #   Authors: Group 2
 #############################################################
+"""
+This is the command-line entry point for the
+project. It is a thin layer over Library/:
+
+    python main.py play  [--data Image-Data/test]
+    python main.py bench [--data Image-Data/test]
+                         [--solver oracle random noisy model]
+                         [-n 1000] [--seed 0] [--p 0.9]
+                         [--checkpoint checkpoints/model.pt]
+                         [--device auto]
+
+Without --data, both commands use synthetic tiles.
+Training has its own entry point: python -m Library.train
+
+Authors: Group 2
+"""
 
 #############################################################
 #   Libraries

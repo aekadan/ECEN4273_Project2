@@ -13,6 +13,22 @@
 #
 #   Authors: Group 2
 #############################################################
+"""
+Plots a training run's history JSON (written by Library/train.py) as loss
+and validation accuracy curves, marking the best epoch (lowest val loss).
+
+Run from the repository root:
+
+    python Training/plot_history.py
+    python Training/plot_history.py --history <path> --out <png>
+
+Watch a run live (train.py rewrites the history JSON after every epoch)
+in a second terminal:
+
+    python Training/plot_history.py --history <path> --watch
+
+Authors: Group 2
+"""
 
 #############################################################
 #   Libraries

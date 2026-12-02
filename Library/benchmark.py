@@ -7,6 +7,13 @@
 #
 #   Authors: Group 2
 #############################################################
+"""
+This is the benchmark file which runs a solver
+over many challenges and reports pass rate and 
+per-tile accuracy.
+
+Authors: Group 2
+"""
 
 #############################################################
 #   Libraries

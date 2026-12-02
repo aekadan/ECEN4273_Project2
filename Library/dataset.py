@@ -9,6 +9,14 @@
 #
 #   Authors: Group 2
 #############################################################
+"""
+This file loads and prepares image tiles
+for the CAPTCHA recognition model. It supports loading
+images from folders, reading multiple labels from CSV
+files, and generating synthetic CAPTCHA image tiles.
+
+Authors: Group 2
+"""
 
 #############################################################
 #   Libraries

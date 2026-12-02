@@ -6,6 +6,12 @@
 #
 #   Authors: Group 2
 #############################################################
+"""
+This is the tile sources file in which
+different types of tile sources are defined.
+
+Authors: Group 2
+"""
 
 #############################################################
 #   Libraries

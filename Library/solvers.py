@@ -7,6 +7,13 @@
 #
 #   Authors: Group 2
 #############################################################
+"""
+This is the solvers file for the project.
+It contains the implementation of various solvers used
+in the project.
+
+Authors: Group 2
+"""
 
 #############################################################
 #   Libraries

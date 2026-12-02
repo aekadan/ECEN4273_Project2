@@ -7,6 +7,13 @@
 #
 #   Authors: Group 2
 #############################################################
+"""
+This is the captcha environment file in which
+an offline captcha environment is created for the agent 
+to interact with.
+
+Authors: Group 2
+"""
 
 #############################################################
 #   Libraries
@@ -155,7 +162,8 @@ class CaptchaEnv:
         tiles:list = [self.source.get_tile(label, self.rng) for label in labels]
         # Return a new Challenge object with a unique ID, target label, tiles, and labels
         # Record where each tile came from when the source provides it (FolderTileSource)
-        sources:list = [tile.info.get("source") for tile in tiles]
+        # Tiles without an info dict (e.g. a mock source's strings) have no source
+        sources:list = [getattr(tile, "info", {}).get("source") for tile in tiles]
         if any(source is None for source in sources):
             sources = []
         return Challenge(id=str(uuid.uuid4()), target=target, tiles=tiles, labels=labels, sources=sources)

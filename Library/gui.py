@@ -7,6 +7,13 @@
 #
 #   Authors: Group 2
 #############################################################
+"""
+This file contains the GUI class,
+which is responsible for creating and managing the
+graphical user interface of the application.
+
+Authors: Group 2
+"""
 
 #############################################################
 #   Libraries

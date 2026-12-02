@@ -1,5 +1,7 @@
 # ECEN 4273 – Project 2: CAPTCHA Image Recognition
 
+[![CI](https://github.com/aekadan/ECEN4273_Project2/actions/workflows/ci.yml/badge.svg)](https://github.com/aekadan/ECEN4273_Project2/actions/workflows/ci.yml)
+
 **Authors:** Group 2
 
 This project trains an image classification model to recognize the objects shown in image-based CAPTCHA challenges (for example, "select all images containing a traffic light"). Given a challenge prompt and a grid of tiles, the model decides which tiles match the prompt and picks them to pass the test.
@@ -17,6 +19,7 @@ This project trains an image classification model to recognize the objects shown
 - [Model](#model)
 - [Usage](#usage)
 - [Testing](#testing)
+- [Documentation](#documentation)
 - [Results](#results)
 - [Contributors](#contributors)
 
@@ -55,10 +58,12 @@ ECEN4273_Project2/
 │   ├── test_dataset.py     # Dataset loader
 │   └── test_train.py       # Training loop and checkpoints
 ├── checkpoints/            # Not committed; trained models and their history JSON
+├── docs/                   # pdoc API documentation (open docs/index.html)
 ├── main.py                 # Entry point for the project (no commands yet)
 ├── prepare_dataset.py      # Builds Image-Data/ from COCO 2017
 ├── pytest.ini              # Test discovery settings
 ├── requirements.txt
+├── TEST_PLAN.md            # Unit, integration, and system test plan
 └── README.md
 ```
 
@@ -374,6 +379,29 @@ python -m pytest Unit-Tests --capture=sys
 ```
 
 If pytest fails with a `PermissionError` on its temp folder (`pytest-of-<user>`), point it at a writable one with `--basetemp=.pytest_cache/tmp`.
+
+[TEST_PLAN.md](TEST_PLAN.md) describes the unit, integration, and manual system tests, with their pass criteria and recorded results.
+
+### Continuous integration (GitHub Actions)
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push and pull request:
+
+1. **Test.** Installs the requirements (CPU-only PyTorch) on Ubuntu with Python 3.11 and 3.13, and runs `python -m pytest Unit-Tests` under a virtual display (`xvfb-run`) so the GUI tests work without a screen.
+2. **Build docs.** On a push to `main` that passes the tests, regenerates the pdoc documentation.
+3. **Deploy.** Publishes the documentation to GitHub Pages.
+
+Results are on the repository's **Actions** tab. Pages needs a one-time setup by the repo owner: **Settings → Pages → Source: GitHub Actions**.
+
+---
+
+## Documentation
+
+API documentation is generated from the docstrings with [pdoc](https://pdoc.dev/). CI publishes it to GitHub Pages at <https://aekadan.github.io/ECEN4273_Project2/> after every push to `main`, and a copy is kept in `docs/`: open `docs/index.html` in a browser. To regenerate it after changing the code:
+
+```bash
+pip install pdoc
+python -m pdoc Library main.py prepare_dataset.py Training/plot_history.py -o docs
+```
 
 ---
 

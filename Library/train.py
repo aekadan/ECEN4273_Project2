@@ -13,6 +13,19 @@
 #
 #   Authors: Group 2
 #############################################################
+"""
+This is the training file in which
+the training process is defined. It fine-tunes the
+ResNet-18 from model.py on a train split, scores it on
+a val split each epoch, and saves the best checkpoint
+(weights + class list) for the ModelSolver to load.
+
+Run from the repository root:
+    python -m Library.train --synthetic
+    python -m Library.train --data Image-Data
+
+Authors: Group 2
+"""
 
 #############################################################
 #   Libraries
